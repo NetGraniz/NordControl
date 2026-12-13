@@ -8,7 +8,7 @@ Check server status, read logs and run Minecraft console commands through MCP or
 2. Stop your Paper or Folia server or Velocity proxy. Put the JAR in its `plugins` folder. Remove any older NordControl JAR.
 3. Start it to create the settings files. Use the same JAR on each platform and configure each installation separately.
 
-The plugin requires Java 21 or newer. Use the Java version required by your server.
+Supports Minecraft 26.3. The plugin requires Java 21 or newer. Use the Java version required by your server.
 
 ## Connect a client
 
