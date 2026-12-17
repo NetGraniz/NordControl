@@ -32,15 +32,15 @@ jobs:
       - name: Build UI
         shell: pwsh
         run: |
-          dotnet restore ui/NordControlUi/NordControlUi.csproj
-          dotnet build ui/NordControlUi/NordControlUi.csproj -c Release --no-restore
+          dotnet restore tools/NordControlUi/NordControlUi.csproj
+          dotnet build tools/NordControlUi/NordControlUi.csproj -c Release --no-restore
 
       - name: Publish UI release files
         shell: pwsh
         run: |
           $version = $env:RELEASE_TAG -replace '^ui-v', ''
           New-Item -ItemType Directory -Path artifacts -Force | Out-Null
-          dotnet publish ui/NordControlUi/NordControlUi.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o artifacts/ui
+          dotnet publish tools/NordControlUi/NordControlUi.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o artifacts/ui
           Copy-Item "artifacts/ui/NordControlUi.exe" "artifacts/NordControlUi-$version-win-x64.exe"
           $file = Get-Item "artifacts/NordControlUi-$version-win-x64.exe"
           $hash = (Get-FileHash -Algorithm SHA256 $file.FullName).Hash.ToLowerInvariant()

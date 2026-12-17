@@ -15,7 +15,7 @@ The build compiles both platform adapters and packages them, the shared server, 
 Publish a self-contained Windows executable:
 
 ```powershell
-dotnet publish ui/NordControlUi/NordControlUi.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o artifacts/ui
+dotnet publish tools/NordControlUi/NordControlUi.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o artifacts/ui
 ```
 
 The published `artifacts/ui/NordControlUi.exe` does not require a separately installed .NET runtime.
