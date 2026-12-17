@@ -1,0 +1,47 @@
+name: NordControlHealth release
+
+on:
+  push:
+    tags:
+      - "health-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release-health:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: tools/NordControlHealth
+    env:
+      CGO_ENABLED: "0"
+      GOOS: windows
+      GOARCH: amd64
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.27.5"
+          cache: false
+      - name: Build and test Windows executable
+        run: |
+          New-Item -ItemType Directory -Force ../../artifacts | Out-Null
+          go vet ./...
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          go build -trimpath -buildvcs=false -ldflags="-s -w" -o ../../artifacts/NordControlHealth-win-x64.exe .
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $env:HEALTH_EXE = (Resolve-Path ../../artifacts/NordControlHealth-win-x64.exe).Path
+          go test -trimpath -count=1 -v ./...
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Publish health release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $file = Get-Item ../../artifacts/NordControlHealth-win-x64.exe
+          $hash = (Get-FileHash -Algorithm SHA256 $file.FullName).Hash.ToLowerInvariant()
+          "$hash  $($file.Name)" | Set-Content -Encoding ascii ../../artifacts/SHA256SUMS.txt
+          "Standalone Windows x64 Minecraft Java status indicator. SHA-256 ($($file.Name)): $hash" | Set-Content -Encoding utf8 ../../artifacts/health-release-notes.md
+          gh release create $env:GITHUB_REF_NAME ../../artifacts/NordControlHealth-win-x64.exe ../../artifacts/SHA256SUMS.txt --title "NordControlHealth $($env:GITHUB_REF_NAME -replace '^health-v', '')" --notes-file ../../artifacts/health-release-notes.md
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }

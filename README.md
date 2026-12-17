@@ -20,6 +20,12 @@ Supports Minecraft 26.3. The plugin requires Java 21 or newer. Use the Java vers
 
 Prefer a Windows app? Download [NordControlUi](https://github.com/NetGraniz/NordControl/releases/tag/ui-v0.3.2) on the server PC. Open **Settings** and select the plugin's `config.json` for each platform.
 
+Utility sources: [NordControlUi](tools/NordControlUi/) and
+[NordControlHealth](tools/NordControlHealth/). NordControlHealth exposes a separate
+TCP indicator after a valid Minecraft Java status response, for external TCP
+monitoring. Only the indicator port needs external access; keep the main world
+backend on loopback. See its README for build, startup and firewall instructions.
+
 ## Permissions and settings
 
 - `nordcontrol.admin` allows `/nordcontrol status` and `/nordcontrol reload`. Operators have it by default on Paper and Folia. Grant it separately on Velocity.
