@@ -4,7 +4,7 @@ Check server status, read logs and run Minecraft console commands through MCP or
 
 ## Install
 
-1. Download [NordControl-0.3.3.jar](https://github.com/NetGraniz/NordControl/releases/download/v0.3.3/NordControl-0.3.3.jar).
+1. Download [NordControl-0.3.4.jar](https://github.com/NetGraniz/NordControl/releases/download/v0.3.4/NordControl-0.3.4.jar).
 2. Stop your Paper or Folia server or Velocity proxy. Put the JAR in its `plugins` folder. Remove any older NordControl JAR.
 3. Start it to create the settings files. Use the same JAR on each platform and configure each installation separately.
 

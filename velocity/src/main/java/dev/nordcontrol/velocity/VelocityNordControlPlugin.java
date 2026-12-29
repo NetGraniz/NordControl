@@ -23,7 +23,7 @@ import java.util.concurrent.CompletableFuture;
 @Plugin(
         id = "nordcontrol",
         name = "NordControl",
-        version = "0.3.3",
+        version = "0.3.4",
         description = "Secure MCP control and monitoring bridge for Velocity",
         authors = {"NetGraniz"},
         url = "https://github.com/NetGraniz/NordControl")

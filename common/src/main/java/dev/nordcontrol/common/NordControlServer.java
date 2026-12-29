@@ -251,7 +251,7 @@ public final class NordControlServer implements AutoCloseable {
         result.add("capabilities", capabilities);
         JsonObject info = new JsonObject();
         info.addProperty("name", "NordControl");
-        info.addProperty("version", "0.3.3");
+        info.addProperty("version", "0.3.4");
         result.add("serverInfo", info);
         result.addProperty(
                 "instructions",
