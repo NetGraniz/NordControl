@@ -56,11 +56,23 @@ public record ControlConfig(
 
     public static void validate(ControlConfig config) throws IOException {
         if (config == null) throw new IOException("Configuration is empty");
+        validateNetwork(config);
+        validateAccess(config);
+        validateLimits(config);
+    }
+
+    private static void validateNetwork(ControlConfig config) throws IOException {
         if (config.bindAddress == null || config.bindAddress.isBlank()) throw new IOException("bindAddress is required");
         if (config.port < 1 || config.port > 65535) throw new IOException("port must be between 1 and 65535");
+    }
+
+    private static void validateAccess(ControlConfig config) throws IOException {
         if (config.token == null || config.token.length() < 32) throw new IOException("token must contain at least 32 characters");
         if (config.allowedAddresses == null || config.allowedAddresses.isEmpty()) throw new IOException("allowedAddresses must not be empty");
         if (config.allowedAddresses.stream().anyMatch(value -> value == null || value.isBlank())) throw new IOException("allowedAddresses contains an empty value");
+    }
+
+    private static void validateLimits(ControlConfig config) throws IOException {
         if (config.commandTimeoutSeconds < 1 || config.commandTimeoutSeconds > 120) throw new IOException("commandTimeoutSeconds must be between 1 and 120");
         if (config.maxLogLines < 1 || config.maxLogLines > 5000) throw new IOException("maxLogLines must be between 1 and 5000");
     }
