@@ -20,4 +20,10 @@ dotnet publish tools/NordControlUi/NordControlUi.csproj -c Release -r win-x64 --
 
 The published `artifacts/ui/NordControlUi.exe` does not require a separately installed .NET runtime.
 
-NordControlUi releases use independent `ui-v*` tags, such as `ui-v0.3.2`. Plugin releases use `v*` tags and do not include the Windows application.
+The universal JAR, NordControlUi and NordControlHealth ship together under the plugin version. CI passes the Maven version to .NET and keeps the Health executable name stable for startup scripts. See [Health build and tests](tools/NordControlHealth/README.md).
+
+## GitHub Actions
+
+Pushes to `main` and manual runs build and verify the project. Download the binaries and `SHA256SUMS.txt` from the Actions run for seven days.
+
+To publish, push a new tag `vX.Y.Z` matching the root `pom.xml` version. Only a tag push creates a GitHub Release, after the build and checksum verification succeed. Existing releases are never overwritten.

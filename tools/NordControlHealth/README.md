@@ -64,5 +64,4 @@ recovery, threshold behavior, custom ports, help and occupied-port exit codes.
 It does not contact a production Minecraft server. Without that variable,
 executable tests are explicitly skipped. There are no external Go modules.
 
-Releases use only `health-v*` tags and contain the EXE, SHA256SUMS.txt and a
-SHA-256 digest in the release description. UI releases use their separate tags.
+Download NordControlHealth-win-x64.exe from the [combined NordControl releases](https://github.com/NetGraniz/NordControl/releases). The release version applies to all three binaries. Check SHA256SUMS.txt before installation. The [last standalone build](https://github.com/NetGraniz/NordControl/releases/tag/health-v0.1.0) remains available.

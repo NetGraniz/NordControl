@@ -18,7 +18,7 @@ Supports Minecraft 26.3. The plugin requires Java 21 or newer. Use the Java vers
 
 **Anyone with the token and access to the endpoint can run Minecraft console commands.** Keep `bindAddress` set to `127.0.0.1`. For remote access, follow the [SSH tunnel instructions](CONNECTING.md). See [security settings](SECURITY.md).
 
-Prefer a Windows app? Download [NordControlUi](https://github.com/NetGraniz/NordControl/releases/tag/ui-v0.3.2) on the server PC. Open **Settings** and select the plugin's `config.json` for each platform.
+Prefer a Windows app? Get NordControlUi from [NordControl releases](https://github.com/NetGraniz/NordControl/releases) on the server PC. The plugin, UI and Health share one release version going forward. Earlier standalone downloads remain available for [UI](https://github.com/NetGraniz/NordControl/releases/tag/ui-v0.3.2) and [Health](https://github.com/NetGraniz/NordControl/releases/tag/health-v0.1.0). Open **Settings** and select the plugin's `config.json` for each platform.
 
 Utility sources: [NordControlUi](tools/NordControlUi/) and
 [NordControlHealth](tools/NordControlHealth/). NordControlHealth exposes a separate
