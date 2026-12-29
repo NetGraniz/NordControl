@@ -16,13 +16,22 @@ import java.util.Locale;
 import java.util.regex.Pattern;
 
 final class LogReader {
-    private static final Pattern IPV4 = Pattern.compile("(?<![\\d.])(?:\\d{1,3}\\.){3}\\d{1,3}(?![\\d.])");
+    private static final Pattern IPV4 =
+            Pattern.compile("(?<![\\d.])(?:\\d{1,3}\\.){3}\\d{1,3}(?![\\d.])");
 
-    static JsonObject read(Path serverDirectory, int requested, int maximum, boolean errorsOnly) throws IOException {
+    static JsonObject read(Path serverDirectory, int requested, int maximum, boolean errorsOnly)
+            throws IOException {
         int count = Math.max(1, Math.min(requested, maximum));
-        Path logs = serverDirectory.toAbsolutePath().normalize().resolve("logs").resolve("latest.log").normalize();
+        Path logs =
+                serverDirectory
+                        .toAbsolutePath()
+                        .normalize()
+                        .resolve("logs")
+                        .resolve("latest.log")
+                        .normalize();
         Path allowedRoot = serverDirectory.toAbsolutePath().normalize();
-        if (!logs.startsWith(allowedRoot)) throw new IOException("Resolved log path escaped the server directory");
+        if (!logs.startsWith(allowedRoot))
+            throw new IOException("Resolved log path escaped the server directory");
         ArrayDeque<String> tail = new ArrayDeque<>(count);
         if (Files.exists(logs)) {
             try (var file = new RandomAccessFile(logs.toFile(), "r")) {
@@ -105,6 +114,9 @@ final class LogReader {
 
     private static boolean isError(String line) {
         String lower = line.toLowerCase(Locale.ROOT);
-        return lower.contains("error") || lower.contains("exception") || lower.contains("severe") || lower.contains("warn");
+        return lower.contains("error")
+                || lower.contains("exception")
+                || lower.contains("severe")
+                || lower.contains("warn");
     }
 }

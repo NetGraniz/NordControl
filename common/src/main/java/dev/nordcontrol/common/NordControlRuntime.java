@@ -30,15 +30,26 @@ public final class NordControlRuntime implements AutoCloseable {
     public synchronized String reload() throws IOException {
         ControlConfig replacement = ControlConfig.loadOrCreate(configFile, defaultPort);
         if (server == null) {
-            if (!replacement.enabled()) return "Configuration valid; NordControl remains disabled (restart required to enable)";
-            throw new IOException("NordControl HTTP server is not running; restart is required to enable it");
+            if (!replacement.enabled())
+                return "Configuration valid; NordControl remains disabled (restart required to enable)";
+            throw new IOException(
+                    "NordControl HTTP server is not running; restart is required to enable it");
         }
-        if (!replacement.enabled()) throw new IOException("Disabling the HTTP listener requires a plugin/server restart");
+        if (!replacement.enabled())
+            throw new IOException("Disabling the HTTP listener requires a plugin/server restart");
         server.applyReload(replacement);
         return "Configuration reloaded; token, IP allowlist and limits are active";
     }
 
-    public synchronized ControlConfig config() { return server == null ? null : server.config(); }
+    public synchronized ControlConfig config() {
+        return server == null ? null : server.config();
+    }
 
-    @Override public synchronized void close() { if (server != null) { server.close(); server = null; } }
+    @Override
+    public synchronized void close() {
+        if (server != null) {
+            server.close();
+            server = null;
+        }
+    }
 }

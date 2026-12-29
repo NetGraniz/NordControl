@@ -15,7 +15,9 @@ final class AuditLog {
     private static final Gson GSON = new Gson();
     private final Path file;
 
-    AuditLog(Path file) { this.file = file; }
+    AuditLog(Path file) {
+        this.file = file;
+    }
 
     synchronized void record(String remote, String action, String detail, boolean success) {
         try {
@@ -23,7 +25,10 @@ final class AuditLog {
             if (parent == null) return;
             Files.createDirectories(parent);
             if (Files.exists(file) && Files.size(file) >= MAX_SIZE) {
-                Files.move(file, file.resolveSibling("audit.previous.jsonl"), StandardCopyOption.REPLACE_EXISTING);
+                Files.move(
+                        file,
+                        file.resolveSibling("audit.previous.jsonl"),
+                        StandardCopyOption.REPLACE_EXISTING);
             }
             JsonObject event = new JsonObject();
             event.addProperty("time", Instant.now().toString());
@@ -31,8 +36,12 @@ final class AuditLog {
             event.addProperty("action", action);
             event.addProperty("detail", detail);
             event.addProperty("success", success);
-            Files.writeString(file, GSON.toJson(event) + System.lineSeparator(), StandardCharsets.UTF_8,
-                    java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND);
+            Files.writeString(
+                    file,
+                    GSON.toJson(event) + System.lineSeparator(),
+                    StandardCharsets.UTF_8,
+                    java.nio.file.StandardOpenOption.CREATE,
+                    java.nio.file.StandardOpenOption.APPEND);
         } catch (IOException ignored) {
             // Audit failures are surfaced by the caller's normal plugin logger when practical.
         }
